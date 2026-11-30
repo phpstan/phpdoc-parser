@@ -11,9 +11,10 @@ class ArrayShapeUnsealedTypeNode implements Node
 
 	use NodeAttributes;
 
-	public TypeNode $valueType;
-
+	// declared in source order: the format-preserving printer walks the properties in this order
 	public ?TypeNode $keyType = null;
+
+	public TypeNode $valueType;
 
 	public function __construct(TypeNode $valueType, ?TypeNode $keyType)
 	{

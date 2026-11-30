@@ -3060,6 +3060,40 @@ class PrinterTest extends TestCase
 
 			},
 		];
+
+		yield [
+			'/** @return array{foo: Foo, ...<string, mixed>} */',
+			'/** @return array{foo: Bar, ...<string, mixed>} */',
+			new class extends AbstractNodeVisitor {
+
+				public function enterNode(Node $node)
+				{
+					if ($node instanceof IdentifierTypeNode && $node->name === 'Foo') {
+						return new IdentifierTypeNode('Bar');
+					}
+
+					return $node;
+				}
+
+			},
+		];
+
+		yield [
+			'/** @return array{foo: int, ...< Foo , Baz >} */',
+			'/** @return array{foo: int, ...< Bar , Baz >} */',
+			new class extends AbstractNodeVisitor {
+
+				public function enterNode(Node $node)
+				{
+					if ($node instanceof IdentifierTypeNode && $node->name === 'Foo') {
+						$node->name = 'Bar';
+					}
+
+					return $node;
+				}
+
+			},
+		];
 	}
 
 	/**
