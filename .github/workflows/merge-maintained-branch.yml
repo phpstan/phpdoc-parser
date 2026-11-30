@@ -40,6 +40,8 @@ jobs:
           private-key: ${{ secrets.PUSH_APP_PRIVATE_KEY }}
           repositories: phpdoc-parser
           permission-contents: write
+          # the merge may bring changes to .github/workflows
+          permission-workflows: write
 
       - name: "Merge branch"
         uses: everlytic/branch-merge@c4a244dc23143f824ae6c022a10732566cb8e973 # 1.1.5
