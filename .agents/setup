@@ -52,7 +52,7 @@ install_composer() {
 	fi
 	local tmp
 	tmp="$(mktemp -d)"
-	curl -fsSL https://getcomposer.org/installer -o "$tmp/composer-setup.php"
+	curl -fsSL --compressed https://getcomposer.org/installer -o "$tmp/composer-setup.php"
 	php "$tmp/composer-setup.php" --quiet --install-dir="$tmp" --filename=composer
 	sudo install -m 0755 "$tmp/composer" /usr/local/bin/composer
 	rm -rf "$tmp"
