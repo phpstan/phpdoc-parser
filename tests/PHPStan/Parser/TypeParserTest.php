@@ -1977,6 +1977,24 @@ class TypeParserTest extends TestCase
 				new ConstTypeNode(new ConstExprFloatNode('123456.789012')),
 			],
 			[
+				'1.',
+				new ConstTypeNode(new ConstExprFloatNode('1.')),
+			],
+			[
+				'1.e2',
+				new ConstTypeNode(new ConstExprFloatNode('1.e2')),
+			],
+			[
+				'1._5',
+				new ConstTypeNode(new ConstExprFloatNode('1.')),
+				Lexer::TOKEN_IDENTIFIER,
+			],
+			[
+				'0._1e+7',
+				new ConstTypeNode(new ConstExprFloatNode('0.')),
+				Lexer::TOKEN_IDENTIFIER,
+			],
+			[
 				'+0x10_20|+8e+2 | -0b11',
 				new UnionTypeNode([
 					new ConstTypeNode(new ConstExprIntegerNode('4128')),
