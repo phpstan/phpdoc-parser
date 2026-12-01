@@ -33,6 +33,7 @@ use PHPStan\PhpDocParser\Ast\PhpDoc\ReturnTagValueNode;
 use PHPStan\PhpDocParser\Ast\PhpDoc\TemplateTagValueNode;
 use PHPStan\PhpDocParser\Ast\PhpDoc\ThrowsTagValueNode;
 use PHPStan\PhpDocParser\Ast\PhpDoc\TypeAliasImportTagValueNode;
+use PHPStan\PhpDocParser\Ast\PhpDoc\TypeAliasTagValueNode;
 use PHPStan\PhpDocParser\Ast\Type\ArrayShapeItemNode;
 use PHPStan\PhpDocParser\Ast\Type\ArrayShapeNode;
 use PHPStan\PhpDocParser\Ast\Type\ArrayShapeUnsealedTypeNode;
@@ -1661,6 +1662,92 @@ class PrinterTest extends TestCase
 			 * @phpstan-import-type TypeAlias from AnotherClass
 			 */'),
 			$removeImportAs,
+		];
+
+		$addTypeAliasTemplateType = new class extends AbstractNodeVisitor {
+
+			public function enterNode(Node $node)
+			{
+				if ($node instanceof TypeAliasTagValueNode) {
+					$node->templateTypes[] = new TemplateTagValueNode(
+						'T',
+						new IdentifierTypeNode('int'),
+						'',
+					);
+				}
+
+				return $node;
+			}
+
+		};
+
+		yield [
+			'/** @phpstan-type Foo array{int} */',
+			'/** @phpstan-type Foo<T of int> array{int} */',
+			$addTypeAliasTemplateType,
+		];
+
+		yield [
+			'/** @phpstan-type Foo<U> array{U} */',
+			'/** @phpstan-type Foo<U, T of int> array{U} */',
+			$addTypeAliasTemplateType,
+		];
+
+		yield [
+			self::nowdoc('
+			/**
+			 * @phpstan-type Foo<
+			 *     U,
+			 *     V,
+			 * > array{U, V}
+			 */'),
+			self::nowdoc('
+			/**
+			 * @phpstan-type Foo<
+			 *     U,
+			 *     V,
+			 *     T of int,
+			 * > array{U, V}
+			 */'),
+			$addTypeAliasTemplateType,
+		];
+
+		$removeTypeAliasTemplateType = new class extends AbstractNodeVisitor {
+
+			public function enterNode(Node $node)
+			{
+				if ($node instanceof TypeAliasTagValueNode) {
+					array_pop($node->templateTypes);
+				}
+
+				return $node;
+			}
+
+		};
+
+		yield [
+			'/** @phpstan-type Foo<T,   U> array{T} */',
+			'/** @phpstan-type Foo<T> array{T} */',
+			$removeTypeAliasTemplateType,
+		];
+
+		$changeTypeAliasTemplateBound = new class extends AbstractNodeVisitor {
+
+			public function enterNode(Node $node)
+			{
+				if ($node instanceof TypeAliasTagValueNode) {
+					$node->templateTypes[1]->bound = new IdentifierTypeNode('object');
+				}
+
+				return $node;
+			}
+
+		};
+
+		yield [
+			'/** @phpstan-type Foo<T,   U> array{T,   U} */',
+			'/** @phpstan-type Foo<T,   U of object> array{T,   U} */',
+			$changeTypeAliasTemplateBound,
 		];
 
 		$addMethodTemplateType = new class extends AbstractNodeVisitor {

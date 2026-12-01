@@ -5185,6 +5185,234 @@ test',
 				),
 			]),
 		];
+
+		yield [
+			'OK with one template type',
+			'/** @phpstan-type Wrapper<T> T */',
+			new PhpDocNode([
+				new PhpDocTagNode(
+					'@phpstan-type',
+					new TypeAliasTagValueNode(
+						'Wrapper',
+						new IdentifierTypeNode('T'),
+						[
+							new TemplateTagValueNode('T', null, ''),
+						],
+					),
+				),
+			]),
+		];
+
+		yield [
+			'OK with two template types',
+			'/** @phpstan-type Pair<TFirst, TSecond> TFirst */',
+			new PhpDocNode([
+				new PhpDocTagNode(
+					'@phpstan-type',
+					new TypeAliasTagValueNode(
+						'Pair',
+						new IdentifierTypeNode('TFirst'),
+						[
+							new TemplateTagValueNode('TFirst', null, ''),
+							new TemplateTagValueNode('TSecond', null, ''),
+						],
+					),
+				),
+			]),
+		];
+
+		yield [
+			'OK with bounded template type',
+			'/** @phpstan-type Collection<T of object> list<T> */',
+			new PhpDocNode([
+				new PhpDocTagNode(
+					'@phpstan-type',
+					new TypeAliasTagValueNode(
+						'Collection',
+						new GenericTypeNode(
+							new IdentifierTypeNode('list'),
+							[new IdentifierTypeNode('T')],
+							[GenericTypeNode::VARIANCE_INVARIANT],
+						),
+						[
+							new TemplateTagValueNode('T', new IdentifierTypeNode('object'), ''),
+						],
+					),
+				),
+			]),
+		];
+
+		yield [
+			'OK with default template type',
+			'/** @phpstan-type WithDefault<T = string> T */',
+			new PhpDocNode([
+				new PhpDocTagNode(
+					'@phpstan-type',
+					new TypeAliasTagValueNode(
+						'WithDefault',
+						new IdentifierTypeNode('T'),
+						[
+							new TemplateTagValueNode('T', null, '', new IdentifierTypeNode('string')),
+						],
+					),
+				),
+			]),
+		];
+
+		yield [
+			'OK multiline with two template types',
+			'/**
+ * @phpstan-type Widget<
+ *     TFoo,
+ *     TBar
+ * > array{foo: TFoo, bar: TBar}
+ */',
+			new PhpDocNode([
+				new PhpDocTagNode(
+					'@phpstan-type',
+					new TypeAliasTagValueNode(
+						'Widget',
+						ArrayShapeNode::createSealed([
+							new ArrayShapeItemNode(new IdentifierTypeNode('foo'), false, new IdentifierTypeNode('TFoo')),
+							new ArrayShapeItemNode(new IdentifierTypeNode('bar'), false, new IdentifierTypeNode('TBar')),
+						]),
+						[
+							new TemplateTagValueNode('TFoo', null, ''),
+							new TemplateTagValueNode('TBar', null, ''),
+						],
+					),
+				),
+			]),
+		];
+
+		yield [
+			'OK multiline with bounded template',
+			'/**
+ * @phpstan-type Collection<
+ *     T of object
+ * > list<T>
+ */',
+			new PhpDocNode([
+				new PhpDocTagNode(
+					'@phpstan-type',
+					new TypeAliasTagValueNode(
+						'Collection',
+						new GenericTypeNode(
+							new IdentifierTypeNode('list'),
+							[new IdentifierTypeNode('T')],
+							[GenericTypeNode::VARIANCE_INVARIANT],
+						),
+						[
+							new TemplateTagValueNode('T', new IdentifierTypeNode('object'), ''),
+						],
+					),
+				),
+			]),
+		];
+
+		yield [
+			'OK with template types and psalm-type syntax',
+			'/** @psalm-type Foo<T> = list<T> */',
+			new PhpDocNode([
+				new PhpDocTagNode(
+					'@psalm-type',
+					new TypeAliasTagValueNode(
+						'Foo',
+						new GenericTypeNode(
+							new IdentifierTypeNode('list'),
+							[new IdentifierTypeNode('T')],
+							[GenericTypeNode::VARIANCE_INVARIANT],
+						),
+						[
+							new TemplateTagValueNode('T', null, ''),
+						],
+					),
+				),
+			]),
+		];
+
+		yield [
+			'OK with template types and a trailing comma',
+			'/** @phpstan-type Pair<TFirst, TSecond,> TFirst */',
+			new PhpDocNode([
+				new PhpDocTagNode(
+					'@phpstan-type',
+					new TypeAliasTagValueNode(
+						'Pair',
+						new IdentifierTypeNode('TFirst'),
+						[
+							new TemplateTagValueNode('TFirst', null, ''),
+							new TemplateTagValueNode('TSecond', null, ''),
+						],
+					),
+				),
+			]),
+		];
+
+		yield [
+			'OK multiline with comments and a trailing comma',
+			'/**
+ * @phpstan-type Pair<
+ *     TFirst, // the first one
+ *     TSecond of object = stdClass, // the second one
+ * > TFirst
+ */',
+			new PhpDocNode([
+				new PhpDocTagNode(
+					'@phpstan-type',
+					new TypeAliasTagValueNode(
+						'Pair',
+						new IdentifierTypeNode('TFirst'),
+						[
+							new TemplateTagValueNode('TFirst', null, ''),
+							new TemplateTagValueNode('TSecond', new IdentifierTypeNode('object'), '', new IdentifierTypeNode('stdClass')),
+						],
+					),
+				),
+			]),
+		];
+
+		yield [
+			'invalid without closing angle bracket',
+			'/** @phpstan-type Foo<T T */',
+			new PhpDocNode([
+				new PhpDocTagNode(
+					'@phpstan-type',
+					new InvalidTagValueNode(
+						'Foo<T T',
+						new ParserException(
+							'T',
+							Lexer::TOKEN_IDENTIFIER,
+							24,
+							Lexer::TOKEN_CLOSE_ANGLE_BRACKET,
+							null,
+							1,
+						),
+					),
+				),
+			]),
+		];
+
+		yield [
+			'invalid without template types',
+			'/** @phpstan-type Foo<> T */',
+			new PhpDocNode([
+				new PhpDocTagNode(
+					'@phpstan-type',
+					new InvalidTagValueNode(
+						'Foo<> T',
+						new ParserException(
+							'>',
+							Lexer::TOKEN_CLOSE_ANGLE_BRACKET,
+							22,
+							Lexer::TOKEN_IDENTIFIER,
+							null,
+							1,
+						),
+					),
+				),
+			]),
+		];
 	}
 
 	public function provideTypeAliasImportTagsData(): Iterator
@@ -7802,6 +8030,23 @@ Finder::findFiles('*.php')
 				[1, 1, 0, 3],
 				[1, 1, 1, 1],
 				[1, 1, 3, 1], // GenericTagValueNode is empty so start index is higher than end index
+			],
+		];
+		yield [
+			'/**' . PHP_EOL .
+			' * @phpstan-type Pair<' . PHP_EOL .
+			' *     TFirst,' . PHP_EOL .
+			' *     TSecond of object' . PHP_EOL .
+			' * > TFirst' . PHP_EOL .
+			' */',
+			[
+				[1, 6, 0, 22], // PhpDocNode
+				[2, 5, 2, 20], // PhpDocTagNode
+				[2, 5, 4, 20], // TypeAliasTagValueNode
+				[3, 3, 8, 8], // TemplateTagValueNode TFirst
+				[4, 4, 12, 16], // TemplateTagValueNode TSecond
+				[4, 4, 16, 16], // IdentifierTypeNode object
+				[5, 5, 20, 20], // IdentifierTypeNode TFirst
 			],
 		];
 	}

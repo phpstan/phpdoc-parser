@@ -263,12 +263,25 @@ ExtendsTagValue
 /**
  * A type written under a name of its own, like:
  *  - @phpstan-type Foo = int|string
+ *  - @phpstan-type Pair<TFirst, TSecond of object> array{TFirst, TSecond}
  *
  *  Nothing may be written after the type but the end of its line, so that a
  *  description is never read as part of the type it follows.
  */
 TypeAliasTagValue
-  : Identifier() <T_EQUAL>? Type() &EndOfLine()
+  : Identifier() ( TypeAliasTemplates() | !AngleBracketOpen() ) <T_EQUAL>? Type() &EndOfLine()
+  ;
+
+/**
+ * The templates a type alias is declared with, read by the very method reading
+ * the templates of a callable, so they are written the same way: one per line
+ * if need be, with comments and a trailing comma.
+ *
+ *  Any "<" opens them, even one opening what looks like an HTML tag.
+ */
+TypeAliasTemplates
+  : AngleBracketOpen() Trivia() CallableTemplateArgument() Trivia()
+    CallableTemplateArgumentTail()* <T_CLOSE_ANGLE_BRACKET>
   ;
 
 /**
