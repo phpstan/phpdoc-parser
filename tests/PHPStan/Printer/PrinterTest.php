@@ -2468,6 +2468,58 @@ class PrinterTest extends TestCase
 		];
 
 		yield [
+			'/** @return array{foo: int, ...<string, int>} */',
+			'/** @return array{foo: int, ...<string, int>} */',
+			new class extends AbstractNodeVisitor {
+
+			},
+		];
+
+		yield [
+			'/** @return array{...<string, int>} */',
+			'/** @return array{...<string, int>} */',
+			new class extends AbstractNodeVisitor {
+
+			},
+		];
+
+		yield [
+			'/** @return array{foo: int, ...<string, int>} */',
+			'/** @return array{foo: int, ...<string, bool>} */',
+			new class extends AbstractNodeVisitor {
+
+				public function enterNode(Node $node)
+				{
+					if ($node instanceof ArrayShapeNode) {
+						assert($node->unsealedType !== null);
+						$node->unsealedType->valueType = new IdentifierTypeNode('bool');
+					}
+
+					return $node;
+				}
+
+			},
+		];
+
+		yield [
+			'/** @return array{foo: int, ...<string, int>} */',
+			'/** @return array{foo: int, ...<int, int>} */',
+			new class extends AbstractNodeVisitor {
+
+				public function enterNode(Node $node)
+				{
+					if ($node instanceof ArrayShapeNode) {
+						assert($node->unsealedType !== null);
+						$node->unsealedType->keyType = new IdentifierTypeNode('int');
+					}
+
+					return $node;
+				}
+
+			},
+		];
+
+		yield [
 			'/** @return array{foo: int, ...<string>} */',
 			'/** @return array{foo: int, ...<int, string>} */',
 			new class extends AbstractNodeVisitor {
