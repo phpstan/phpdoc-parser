@@ -5309,6 +5309,110 @@ test',
 				),
 			]),
 		];
+
+		yield [
+			'OK with template types and psalm-type syntax',
+			'/** @psalm-type Foo<T> = list<T> */',
+			new PhpDocNode([
+				new PhpDocTagNode(
+					'@psalm-type',
+					new TypeAliasTagValueNode(
+						'Foo',
+						new GenericTypeNode(
+							new IdentifierTypeNode('list'),
+							[new IdentifierTypeNode('T')],
+							[GenericTypeNode::VARIANCE_INVARIANT],
+						),
+						[
+							new TemplateTagValueNode('T', null, ''),
+						],
+					),
+				),
+			]),
+		];
+
+		yield [
+			'OK with template types and a trailing comma',
+			'/** @phpstan-type Pair<TFirst, TSecond,> TFirst */',
+			new PhpDocNode([
+				new PhpDocTagNode(
+					'@phpstan-type',
+					new TypeAliasTagValueNode(
+						'Pair',
+						new IdentifierTypeNode('TFirst'),
+						[
+							new TemplateTagValueNode('TFirst', null, ''),
+							new TemplateTagValueNode('TSecond', null, ''),
+						],
+					),
+				),
+			]),
+		];
+
+		yield [
+			'OK multiline with comments and a trailing comma',
+			'/**
+ * @phpstan-type Pair<
+ *     TFirst, // the first one
+ *     TSecond of object = stdClass, // the second one
+ * > TFirst
+ */',
+			new PhpDocNode([
+				new PhpDocTagNode(
+					'@phpstan-type',
+					new TypeAliasTagValueNode(
+						'Pair',
+						new IdentifierTypeNode('TFirst'),
+						[
+							new TemplateTagValueNode('TFirst', null, ''),
+							new TemplateTagValueNode('TSecond', new IdentifierTypeNode('object'), '', new IdentifierTypeNode('stdClass')),
+						],
+					),
+				),
+			]),
+		];
+
+		yield [
+			'invalid without closing angle bracket',
+			'/** @phpstan-type Foo<T T */',
+			new PhpDocNode([
+				new PhpDocTagNode(
+					'@phpstan-type',
+					new InvalidTagValueNode(
+						'Foo<T T',
+						new ParserException(
+							'T',
+							Lexer::TOKEN_IDENTIFIER,
+							24,
+							Lexer::TOKEN_CLOSE_ANGLE_BRACKET,
+							null,
+							1,
+						),
+					),
+				),
+			]),
+		];
+
+		yield [
+			'invalid without template types',
+			'/** @phpstan-type Foo<> T */',
+			new PhpDocNode([
+				new PhpDocTagNode(
+					'@phpstan-type',
+					new InvalidTagValueNode(
+						'Foo<> T',
+						new ParserException(
+							'>',
+							Lexer::TOKEN_CLOSE_ANGLE_BRACKET,
+							22,
+							Lexer::TOKEN_IDENTIFIER,
+							null,
+							1,
+						),
+					),
+				),
+			]),
+		];
 	}
 
 	public function provideTypeAliasImportTagsData(): Iterator
@@ -7926,6 +8030,23 @@ Finder::findFiles('*.php')
 				[1, 1, 0, 3],
 				[1, 1, 1, 1],
 				[1, 1, 3, 1], // GenericTagValueNode is empty so start index is higher than end index
+			],
+		];
+		yield [
+			'/**' . PHP_EOL .
+			' * @phpstan-type Pair<' . PHP_EOL .
+			' *     TFirst,' . PHP_EOL .
+			' *     TSecond of object' . PHP_EOL .
+			' * > TFirst' . PHP_EOL .
+			' */',
+			[
+				[1, 6, 0, 22], // PhpDocNode
+				[2, 5, 2, 20], // PhpDocTagNode
+				[2, 5, 4, 20], // TypeAliasTagValueNode
+				[3, 3, 8, 8], // TemplateTagValueNode TFirst
+				[4, 4, 12, 16], // TemplateTagValueNode TSecond
+				[4, 4, 16, 16], // IdentifierTypeNode object
+				[5, 5, 20, 20], // IdentifierTypeNode TFirst
 			],
 		];
 	}

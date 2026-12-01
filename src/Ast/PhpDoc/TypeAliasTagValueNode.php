@@ -14,10 +14,10 @@ class TypeAliasTagValueNode implements PhpDocTagValueNode
 
 	public string $alias;
 
-	public TypeNode $type;
-
 	/** @var TemplateTagValueNode[] */
 	public array $templateTypes;
+
+	public TypeNode $type;
 
 	/**
 	 * @param TemplateTagValueNode[] $templateTypes

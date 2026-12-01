@@ -603,7 +603,7 @@ class TypeParser
 	private function parseCallable(TokenIterator $tokens, Ast\Type\IdentifierTypeNode $identifier, bool $hasTemplate): Ast\Type\TypeNode
 	{
 		$templates = $hasTemplate
-			? $this->parseCallableTemplates($tokens)
+			? $this->parseTemplateTypes($tokens)
 			: [];
 
 		$tokens->consumeTokenType(Lexer::TOKEN_OPEN_PARENTHESES);
@@ -634,11 +634,14 @@ class TypeParser
 	}
 
 	/**
+	 * Parses a list of templates in angle brackets, like the "<T, U of Foo>"
+	 * of a callable type or of a type alias.
+	 *
 	 * @return Ast\PhpDoc\TemplateTagValueNode[]
 	 *
 	 * @phpstan-impure
 	 */
-	private function parseCallableTemplates(TokenIterator $tokens): array
+	public function parseTemplateTypes(TokenIterator $tokens): array
 	{
 		$tokens->consumeTokenType(Lexer::TOKEN_OPEN_ANGLE_BRACKET);
 
