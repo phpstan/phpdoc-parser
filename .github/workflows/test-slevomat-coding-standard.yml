@@ -6,7 +6,7 @@ on:
   pull_request:
   push:
     branches:
-      - "2.5.x"
+      - "2.6.x"
 
 permissions:
   contents: read
