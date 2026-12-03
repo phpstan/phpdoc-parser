@@ -40,7 +40,7 @@ jobs:
           repository: phpstan/phpstan-src
           path: phpstan-src
           token: ${{ secrets.PHPSTAN_BOT_PULL_REQUESTS_TOKEN }}
-          ref: 2.3.x
+          ref: 2.4.x
 
       - name: "Install dependencies"
         working-directory: ./phpstan-src
