@@ -7,6 +7,8 @@ on:
     branches:
       - "1.22.x"
 
+# The merge is pushed with a phpstan-push App token from the push
+# environment, not the workflow token; it stays authored by phpstan-bot.
 permissions: {}
 
 concurrency:
@@ -16,23 +18,37 @@ concurrency:
 jobs:
   merge:
     name: Merge branch
+    if: github.repository_owner == 'phpstan'
     runs-on: ubuntu-latest
-    permissions:
-      contents: read # for actions/checkout to fetch the code; the merge is made with PHPSTAN_BOT_TOKEN
+    environment:
+      name: push
+      deployment: false
     steps:
       - name: Harden the runner (Audit all outbound calls)
         uses: step-security/harden-runner@1d88384fd173af6ecb012dfd0264a306b711241a # v2.22.4
         with:
           egress-policy: audit
 
+      - name: "Mint a push token for phpstan/phpdoc-parser"
+        id: push-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.PUSH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.PUSH_APP_PRIVATE_KEY }}
+          repositories: phpdoc-parser
+          permission-contents: write
+          # the merge may bring changes to .github/workflows
+          permission-workflows: write
+
       - name: "Checkout"
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1 # zizmor: ignore[artipacked] -- the persisted App token credentials push the merge below
         with:
-          persist-credentials: false
+          fetch-depth: 0
+          ref: '1.23.x'
+          token: ${{ steps.push-token.outputs.token }}
       - name: "Merge branch"
-        uses: everlytic/branch-merge@c4a244dc23143f824ae6c022a10732566cb8e973 # 1.1.5
-        with:
-          github_token: "${{ secrets.PHPSTAN_BOT_TOKEN }}"
-          source_ref: ${{ github.ref }}
-          target_branch: '1.23.x'
-          commit_message_template: 'Merge branch {source_ref} into {target_branch}'
+        run: |
+          git config --global user.name "phpstan-bot"
+          git config --global user.email "ondrej+phpstanbot@mirtes.cz"
+          git merge --strategy=ort "origin/${GITHUB_REF_NAME}" -m "Merge branch ${GITHUB_REF_NAME} into 1.23.x"
+          git push
