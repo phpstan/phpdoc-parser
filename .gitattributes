@@ -1,6 +1,7 @@
 *.php text eol=lf
 *.pp3 text eol=lf
 
+.agents export-ignore
 .github export-ignore
 apigen export-ignore
 benchmarks export-ignore
