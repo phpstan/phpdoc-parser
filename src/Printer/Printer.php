@@ -1191,6 +1191,10 @@ final class Printer
 			return $this->printReplacement($node);
 		}
 
+		if ($node->text !== $originalNode->text) {
+			return $this->printReplacement($node);
+		}
+
 		$pos = $startPos;
 		$listResult = $this->printArrayFormatPreserving(
 			$node->inlineTags,

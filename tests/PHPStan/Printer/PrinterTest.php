@@ -3201,6 +3201,28 @@ class PrinterTest extends TestCase
 			$updateLink,
 		];
 
+		$changeTextAndLink = new class extends AbstractNodeVisitor {
+
+			public function enterNode(Node $node)
+			{
+				if ($node instanceof PhpDocTextNode) {
+					$node->text = 'changed {@link Target} after';
+				}
+				if ($node instanceof PhpDocInlineTagNode && $node->name === '@link') {
+					$node->value = 'Target';
+				}
+
+				return null;
+			}
+
+		};
+
+		yield [
+			'/** before {@link Foo} after */',
+			'/** changed {@link Target} after */',
+			$changeTextAndLink,
+		];
+
 		$replaceTextWithoutInlineTag = new class extends AbstractNodeVisitor {
 
 			public function enterNode(Node $node)
