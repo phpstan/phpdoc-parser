@@ -568,6 +568,7 @@ NonTagTextToken
   | <T_WILDCARD>
   | <T_WILDCARD_WS>
   | <T_OPEN_PHPDOC>
+  | <T_PHPDOC_INLINE_TAG>
   | <T_OTHER>
   ;
 
