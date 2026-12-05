@@ -1168,7 +1168,7 @@ final class Printer
 	): string
 	{
 		if (count($node->inlineTags) !== count($originalNode->inlineTags)) {
-			return $this->print($node);
+			return $this->printReplacement($node);
 		}
 
 		$anyInlineTagModified = false;
@@ -1188,7 +1188,7 @@ final class Printer
 			if ($node->text === $originalNode->text) {
 				return $originalTokens->getContentBetween($startPos, $endPos + 1);
 			}
-			return $this->print($node);
+			return $this->printReplacement($node);
 		}
 
 		$pos = $startPos;
@@ -1202,7 +1202,7 @@ final class Printer
 		);
 
 		if ($listResult === null) {
-			return $this->print($node);
+			return $this->printReplacement($node);
 		}
 
 		return $listResult . $originalTokens->getContentBetween($pos, $endPos + 1);
