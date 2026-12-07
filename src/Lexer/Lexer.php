@@ -151,12 +151,12 @@ class Lexer
 		$patterns = [
 			self::TOKEN_HORIZONTAL_WS => '[\\x09\\x20]++',
 
-			self::TOKEN_IDENTIFIER => '(?:[\\\\]?+[a-z_\\x80-\\xFF][0-9a-z_\\x80-\\xFF-]*+)++',
-			self::TOKEN_THIS_VARIABLE => '\\$this(?![0-9a-z_\\x80-\\xFF])',
-			self::TOKEN_VARIABLE => '\\$[a-z_\\x80-\\xFF][0-9a-z_\\x80-\\xFF]*+',
+			self::TOKEN_IDENTIFIER => '(?:[\\\\]?+[a-zA-Z_\\x80-\\xFF][0-9a-zA-Z_\\x80-\\xFF-]*+)++',
+			self::TOKEN_THIS_VARIABLE => '\\$[tT][hH][iI][sS](?![0-9a-zA-Z_\\x80-\\xFF])',
+			self::TOKEN_VARIABLE => '\\$[a-zA-Z_\\x80-\\xFF][0-9a-zA-Z_\\x80-\\xFF]*+',
 
 			// '&' followed by TOKEN_VARIADIC, TOKEN_VARIABLE, TOKEN_EQUAL, TOKEN_EQUAL or TOKEN_CLOSE_PARENTHESES
-			self::TOKEN_REFERENCE => '&(?=\\s*+(?:[,=)]|\\.\\.\\.|(?:\\$(?!this(?![0-9a-z_\\x80-\\xFF])))))',
+			self::TOKEN_REFERENCE => '&(?=[\\x09-\\x0D\\x20]*+(?:[,=)]|\\.\\.\\.|(?:\\$(?![tT][hH][iI][sS](?![0-9a-zA-Z_\\x80-\\xFF])))))',
 			self::TOKEN_UNION => '\\|',
 			self::TOKEN_INTERSECTION => '&',
 			self::TOKEN_NULLABLE => '\\?',
@@ -180,14 +180,14 @@ class Lexer
 			self::TOKEN_EQUAL => '=',
 			self::TOKEN_COLON => ':',
 
-			self::TOKEN_OPEN_PHPDOC => '/\\*\\*(?=\\s)\\x20?+',
+			self::TOKEN_OPEN_PHPDOC => '/\\*\\*(?=[\\x09-\\x0D\\x20])\\x20?+',
 			self::TOKEN_CLOSE_PHPDOC => '\\*/',
-			self::TOKEN_PHPDOC_TAG => '@(?:[a-z][a-z0-9-\\\\]+:)?[a-z][a-z0-9_\\\\-]*+',
-			self::TOKEN_DOCTRINE_TAG => '@[a-z_\\\\][a-z0-9_\:\\\\]*[a-z_][a-z0-9_]*',
+			self::TOKEN_PHPDOC_TAG => '@(?:[a-zA-Z][a-zA-Z0-9-\\\\]+:)?[a-zA-Z][a-zA-Z0-9_\\\\-]*+',
+			self::TOKEN_DOCTRINE_TAG => '@[a-zA-Z_\\\\][a-zA-Z0-9_\:\\\\]*[a-zA-Z_][a-zA-Z0-9_]*',
 			self::TOKEN_PHPDOC_EOL => '\\r?+\\n[\\x09\\x20]*+(?:\\*(?!/)\\x20?+)?',
 
-			self::TOKEN_FLOAT => '[+\-]?(?:(?:[0-9]++(?:_[0-9]++)*\\.[0-9]*+(?:_[0-9]++)*(?:e[+\-]?[0-9]++(?:_[0-9]++)*)?)|(?:[0-9]*+(?:_[0-9]++)*\\.[0-9]++(?:_[0-9]++)*(?:e[+\-]?[0-9]++(?:_[0-9]++)*)?)|(?:[0-9]++(?:_[0-9]++)*e[+\-]?[0-9]++(?:_[0-9]++)*))',
-			self::TOKEN_INTEGER => '[+\-]?(?:(?:0b[0-1]++(?:_[0-1]++)*)|(?:0o[0-7]++(?:_[0-7]++)*)|(?:0x[0-9a-f]++(?:_[0-9a-f]++)*)|(?:[0-9]++(?:_[0-9]++)*))',
+			self::TOKEN_FLOAT => '[+\-]?(?:(?:[0-9]++(?:_[0-9]++)*\\.[0-9]*+(?:_[0-9]++)*(?:[eE][+\-]?[0-9]++(?:_[0-9]++)*)?)|(?:[0-9]*+(?:_[0-9]++)*\\.[0-9]++(?:_[0-9]++)*(?:[eE][+\-]?[0-9]++(?:_[0-9]++)*)?)|(?:[0-9]++(?:_[0-9]++)*[eE][+\-]?[0-9]++(?:_[0-9]++)*))',
+			self::TOKEN_INTEGER => '[+\-]?(?:(?:0[bB][0-1]++(?:_[0-1]++)*)|(?:0[oO][0-7]++(?:_[0-7]++)*)|(?:0[xX][0-9a-fA-F]++(?:_[0-9a-fA-F]++)*)|(?:[0-9]++(?:_[0-9]++)*))',
 			self::TOKEN_SINGLE_QUOTED_STRING => '\'(?:\\\\[^\\r\\n]|[^\'\\r\\n\\\\])*+\'',
 			self::TOKEN_DOUBLE_QUOTED_STRING => '"(?:\\\\[^\\r\\n]|[^"\\r\\n\\\\])*+"',
 			self::TOKEN_DOCTRINE_ANNOTATION_STRING => '"(?:""|[^"])*+"',
@@ -195,14 +195,14 @@ class Lexer
 			self::TOKEN_WILDCARD => '\\*',
 
 			// anything but TOKEN_CLOSE_PHPDOC or TOKEN_HORIZONTAL_WS or TOKEN_EOL
-			self::TOKEN_OTHER => '(?:(?!\\*/)[^\\s])++',
+			self::TOKEN_OTHER => '(?:(?!\\*/)[^\\x09-\\x0D\\x20])++',
 		];
 
 		foreach ($patterns as $type => &$pattern) {
 			$pattern = '(?:' . $pattern . ')(*MARK:' . $type . ')';
 		}
 
-		return '~' . implode('|', $patterns) . '~Asi';
+		return '~' . implode('|', $patterns) . '~As';
 	}
 
 }

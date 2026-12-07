@@ -148,6 +148,10 @@ jobs:
         if: ${{ matrix.dependencies == 'highest' }}
         run: "composer update --no-interaction --no-progress"
 
+      - name: "Install Turkish locale"
+        if: ${{ matrix.operating-system == 'ubuntu-latest' }}
+        run: "sudo locale-gen tr_TR.UTF-8"
+
       - name: "Tests"
         run: "make tests"
 
