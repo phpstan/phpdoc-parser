@@ -45,7 +45,11 @@ class LocaleTest extends TestCase
 			'tags and identifiers' => ['@PARAM @Vendor:Tag @Doctrine\\Name ABC xyz I i'],
 			'variables and references' => ['$VAR $var $this $THIS $thisI & $this & $THIS & $var'],
 			'numbers' => ['0b10 0B10 0o7 0O7 0xAf 0XAF 1e2 1E2 1.0E-2'],
-			'whitespace and high bytes' => ["/** \t\r\n\v\f \x80\xff */"],
+			'whitespace' => ["/** \t\r\n */"],
+			'high bytes' => ["/** \x80\xff */"],
+			'non-breaking space byte' => ["/** \xA0int */"],
+			'reference with vertical tab' => ["& \x0B\$var"],
+			'reference with form feed' => ["& \x0C\$var"],
 		];
 	}
 
