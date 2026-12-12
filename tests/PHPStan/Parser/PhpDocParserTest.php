@@ -7745,12 +7745,52 @@ Finder::findFiles('*.php')
 			' */',
 			new PhpDocNode([
 				new PhpDocTextNode('`"= "`' . PHP_EOL .
-					' * a' . PHP_EOL .
-					' * "'),
+					'a' . PHP_EOL .
+					'"'),
 				new PhpDocTextNode(''),
 				new PhpDocTagNode('@package', new GenericTagValueNode('foo')),
 			]),
 		];
+		yield [
+			'Quoted text on several lines',
+			'/**' . PHP_EOL .
+			' * Checks "is this' . PHP_EOL .
+			' * trait used?" again' . PHP_EOL .
+			' *' . PHP_EOL .
+			' * @param string $a Value "one' . PHP_EOL .
+			' *                  two" here' . PHP_EOL .
+			' */',
+			new PhpDocNode([
+				new PhpDocTextNode('Checks "is this' . PHP_EOL .
+					'trait used?" again'),
+				new PhpDocTextNode(''),
+				new PhpDocTagNode('@param', new ParamTagValueNode(
+					new IdentifierTypeNode('string'),
+					false,
+					'$a',
+					'Value "one' . PHP_EOL .
+						'                 two" here',
+					false,
+				)),
+			]),
+		];
+
+		yield [
+			'Unclosed quotes do not contain the next tag',
+			'/**' . PHP_EOL .
+			' * A 5" disk' . PHP_EOL .
+			' *' . PHP_EOL .
+			' * @param int $a 3" disk' . PHP_EOL .
+			' * @param int $b 8" disk' . PHP_EOL .
+			' */',
+			new PhpDocNode([
+				new PhpDocTextNode('A 5" disk'),
+				new PhpDocTextNode(''),
+				new PhpDocTagNode('@param', new ParamTagValueNode(new IdentifierTypeNode('int'), false, '$a', '3" disk', false)),
+				new PhpDocTagNode('@param', new ParamTagValueNode(new IdentifierTypeNode('int'), false, '$b', '8" disk', false)),
+			]),
+		];
+
 		yield [
 			'Quoted argument key',
 			'/** @DummyAnnotation(targetEntity=Training::class, "indexBy" = "id", "a""b"="c") */',
@@ -8471,8 +8511,8 @@ Finder::findFiles('*.php')
 			' */',
 			new PhpDocNode([
 				new PhpDocTextNode('`"= "`' . PHP_EOL .
-					' * a' . PHP_EOL .
-					' * "'),
+					'a' . PHP_EOL .
+					'"'),
 				new PhpDocTextNode(''),
 				new PhpDocTagNode('@package', new GenericTagValueNode('foo')),
 			]),
