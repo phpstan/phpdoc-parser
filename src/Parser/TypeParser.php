@@ -272,6 +272,7 @@ class TypeParser
 		$types = [$type];
 
 		while ($tokens->tryConsumeTokenType(Lexer::TOKEN_UNION)) {
+			$tokens->skipNewLineTokensAndConsumeComments();
 			$types[] = $this->parseAtomic($tokens);
 			$tokens->pushSavePoint();
 			$tokens->skipNewLineTokensAndConsumeComments();
@@ -306,6 +307,7 @@ class TypeParser
 		$types = [$type];
 
 		while ($tokens->tryConsumeTokenType(Lexer::TOKEN_INTERSECTION)) {
+			$tokens->skipNewLineTokensAndConsumeComments();
 			$types[] = $this->parseAtomic($tokens);
 			$tokens->pushSavePoint();
 			$tokens->skipNewLineTokensAndConsumeComments();
