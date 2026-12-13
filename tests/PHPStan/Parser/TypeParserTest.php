@@ -368,6 +368,13 @@ class TypeParserTest extends TestCase
 				]),
 			],
 			[
+				'string|' . PHP_EOL . 'int',
+				new UnionTypeNode([
+					new IdentifierTypeNode('string'),
+					new IdentifierTypeNode('int'),
+				]),
+			],
+			[
 				'(string | int)',
 				new UnionTypeNode([
 					new IdentifierTypeNode('string'),
@@ -391,6 +398,13 @@ class TypeParserTest extends TestCase
 			],
 			[
 				'string & int',
+				new IntersectionTypeNode([
+					new IdentifierTypeNode('string'),
+					new IdentifierTypeNode('int'),
+				]),
+			],
+			[
+				'string&' . PHP_EOL . 'int',
 				new IntersectionTypeNode([
 					new IdentifierTypeNode('string'),
 					new IdentifierTypeNode('int'),
