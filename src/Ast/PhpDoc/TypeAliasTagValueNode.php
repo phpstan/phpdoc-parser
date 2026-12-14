@@ -19,14 +19,17 @@ class TypeAliasTagValueNode implements PhpDocTagValueNode
 
 	public TypeNode $type;
 
+	public string $description;
+
 	/**
 	 * @param TemplateTagValueNode[] $templateTypes
 	 */
-	public function __construct(string $alias, TypeNode $type, array $templateTypes = [])
+	public function __construct(string $alias, TypeNode $type, array $templateTypes = [], string $description = '')
 	{
 		$this->alias = $alias;
 		$this->type = $type;
 		$this->templateTypes = $templateTypes;
+		$this->description = $description;
 	}
 
 	public function __toString(): string
@@ -34,7 +37,7 @@ class TypeAliasTagValueNode implements PhpDocTagValueNode
 		$templateTypes = $this->templateTypes !== []
 			? '<' . implode(', ', $this->templateTypes) . '>'
 			: '';
-		return trim("{$this->alias}{$templateTypes} {$this->type}");
+		return trim("{$this->alias}{$templateTypes} {$this->type} {$this->description}");
 	}
 
 	/**
@@ -42,7 +45,7 @@ class TypeAliasTagValueNode implements PhpDocTagValueNode
 	 */
 	public static function __set_state(array $properties): self
 	{
-		$instance = new self($properties['alias'], $properties['type'], $properties['templateTypes'] ?? []);
+		$instance = new self($properties['alias'], $properties['type'], $properties['templateTypes'] ?? [], $properties['description'] ?? '');
 		if (isset($properties['attributes'])) {
 			foreach ($properties['attributes'] as $key => $value) {
 				$instance->setAttribute($key, $value);

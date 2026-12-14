@@ -1105,8 +1105,9 @@ class PhpDocParser
 		$startIndex = $tokens->currentTokenIndex();
 		try {
 			$type = $this->typeParser->parse($tokens);
-			if (!$tokens->isCurrentTokenType(Lexer::TOKEN_CLOSE_PHPDOC)) {
-				if (!$tokens->isCurrentTokenType(Lexer::TOKEN_PHPDOC_EOL)) {
+			$description = '';
+			if (!$tokens->isCurrentTokenType(Lexer::TOKEN_CLOSE_PHPDOC, Lexer::TOKEN_PHPDOC_EOL)) {
+				if (!$tokens->isPrecededByHorizontalWhitespace()) {
 					throw new ParserException(
 						$tokens->currentTokenValue(),
 						$tokens->currentTokenType(),
@@ -1116,9 +1117,11 @@ class PhpDocParser
 						$tokens->currentTokenLine(),
 					);
 				}
+
+				$description = $this->parseOptionalDescription($tokens, true);
 			}
 
-			return new Ast\PhpDoc\TypeAliasTagValueNode($alias, $type, $templateTypes);
+			return new Ast\PhpDoc\TypeAliasTagValueNode($alias, $type, $templateTypes, $description);
 		} catch (ParserException $e) {
 			$this->parseOptionalDescription($tokens, false);
 			return new Ast\PhpDoc\TypeAliasTagValueNode(
