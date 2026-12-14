@@ -4987,6 +4987,24 @@ test',
 	public function provideTypeAliasTagsData(): Iterator
 	{
 		yield [
+			'OK with a description',
+			'/** @phpstan-type MyNumber array{number: int} some comment here */',
+			new PhpDocNode([
+				new PhpDocTagNode(
+					'@phpstan-type',
+					new TypeAliasTagValueNode(
+						'MyNumber',
+						ArrayShapeNode::createSealed([
+							new ArrayShapeItemNode(new IdentifierTypeNode('number'), false, new IdentifierTypeNode('int')),
+						]),
+						[],
+						'some comment here',
+					),
+				),
+			]),
+		];
+
+		yield [
 			'OK',
 			'/** @phpstan-type TypeAlias string|int */',
 			new PhpDocNode([
