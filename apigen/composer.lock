@@ -85,7 +85,8 @@
                 "issues": "https://github.com/ApiGen/ApiGen/issues",
                 "source": "https://github.com/ApiGen/ApiGen/tree/v7.0.0-alpha.6"
             },
-            "time": "2023-04-07T12:13:38+00:00"
+            "time": "2023-04-07T12:13:38+00:00",
+            "published-time": "2023-04-07T12:31:39+00:00"
         },
         {
             "name": "dflydev/dot-access-data",
@@ -161,7 +162,8 @@
                 "issues": "https://github.com/dflydev/dflydev-dot-access-data/issues",
                 "source": "https://github.com/dflydev/dflydev-dot-access-data/tree/v3.0.3"
             },
-            "time": "2024-07-08T12:26:09+00:00"
+            "time": "2024-07-08T12:26:09+00:00",
+            "published-time": "2025-09-08T15:03:43+00:00"
         },
         {
             "name": "jetbrains/phpstorm-stubs",
@@ -209,7 +211,8 @@
             "support": {
                 "source": "https://github.com/JetBrains/phpstorm-stubs/tree/v2022.3"
             },
-            "time": "2022-10-17T09:21:37+00:00"
+            "time": "2022-10-17T09:21:37+00:00",
+            "published-time": "2022-12-10T21:31:37+00:00"
         },
         {
             "name": "latte/latte",
@@ -217,12 +220,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/nette/latte.git",
-                "reference": "db57e188222adcf393ca9b70d027d6c51058b388"
+                "reference": "ba09fcf7fb440750d0477f723faa8b8eb28c1f56"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nette/latte/zipball/db57e188222adcf393ca9b70d027d6c51058b388",
-                "reference": "db57e188222adcf393ca9b70d027d6c51058b388",
+                "url": "https://api.github.com/repos/nette/latte/zipball/ba09fcf7fb440750d0477f723faa8b8eb28c1f56",
+                "reference": "ba09fcf7fb440750d0477f723faa8b8eb28c1f56",
                 "shasum": ""
             },
             "require": {
@@ -295,7 +298,8 @@
                 "issues": "https://github.com/nette/latte/issues",
                 "source": "https://github.com/nette/latte/tree/v3.0"
             },
-            "time": "2026-10-22T00:48:53+00:00"
+            "time": "2026-11-23T02:15:02+00:00",
+            "published-time": "2026-11-23T02:16:44+00:00"
         },
         {
             "name": "league/commonmark",
@@ -303,12 +307,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/thephpleague/commonmark.git",
-                "reference": "3164fa3d41d78857384a29e1c606c456cbab9600"
+                "reference": "3c3d4c57b257654f0d582cc06585717b8bd1dd99"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/3164fa3d41d78857384a29e1c606c456cbab9600",
-                "reference": "3164fa3d41d78857384a29e1c606c456cbab9600",
+                "url": "https://api.github.com/repos/thephpleague/commonmark/zipball/3c3d4c57b257654f0d582cc06585717b8bd1dd99",
+                "reference": "3c3d4c57b257654f0d582cc06585717b8bd1dd99",
                 "shasum": ""
             },
             "require": {
@@ -396,13 +400,10 @@
                 {
                     "url": "https://github.com/colinodell",
                     "type": "github"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/league/commonmark",
-                    "type": "tidelift"
                 }
             ],
-            "time": "2026-10-31T14:14:00+00:00"
+            "time": "2026-12-16T03:04:03+00:00",
+            "published-time": "2026-12-16T03:04:09+00:00"
         },
         {
             "name": "league/config",
@@ -485,7 +486,8 @@
                     "type": "github"
                 }
             ],
-            "time": "2026-11-08T18:07:19+00:00"
+            "time": "2026-11-08T18:07:19+00:00",
+            "published-time": "2026-11-08T18:07:23+00:00"
         },
         {
             "name": "nette/di",
@@ -493,12 +495,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/nette/di.git",
-                "reference": "621500f7015a4225583bfb92e129f171c57bab16"
+                "reference": "9421d5d77af9fbe9a8ba39f5edc3f0d14f1ee71c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/nette/di/zipball/621500f7015a4225583bfb92e129f171c57bab16",
-                "reference": "621500f7015a4225583bfb92e129f171c57bab16",
+                "url": "https://api.github.com/repos/nette/di/zipball/9421d5d77af9fbe9a8ba39f5edc3f0d14f1ee71c",
+                "reference": "9421d5d77af9fbe9a8ba39f5edc3f0d14f1ee71c",
                 "shasum": ""
             },
             "require": {
@@ -561,7 +563,8 @@
                 "issues": "https://github.com/nette/di/issues",
                 "source": "https://github.com/nette/di/tree/v3.2"
             },
-            "time": "2026-11-06T00:27:20+00:00"
+            "time": "2026-11-06T02:57:30+00:00",
+            "published-time": "2026-12-03T04:34:39+00:00"
         },
         {
             "name": "nette/finder",
@@ -615,7 +618,8 @@
                 "source": "https://github.com/nette/finder/tree/master"
             },
             "abandoned": true,
-            "time": "2025-11-23T21:28:26+00:00"
+            "time": "2025-11-23T21:28:26+00:00",
+            "published-time": "2025-12-23T21:39:47+00:00"
         },
         {
             "name": "nette/neon",
@@ -684,7 +688,8 @@
                 "issues": "https://github.com/nette/neon/issues",
                 "source": "https://github.com/nette/neon/tree/v3.4"
             },
-            "time": "2026-11-06T01:03:19+00:00"
+            "time": "2026-11-06T01:03:19+00:00",
+            "published-time": "2026-11-06T01:03:31+00:00"
         },
         {
             "name": "nette/php-generator",
@@ -755,7 +760,8 @@
                 "issues": "https://github.com/nette/php-generator/issues",
                 "source": "https://github.com/nette/php-generator/tree/v4.2"
             },
-            "time": "2026-11-06T01:43:29+00:00"
+            "time": "2026-11-06T01:43:29+00:00",
+            "published-time": "2026-11-06T01:44:21+00:00"
         },
         {
             "name": "nette/robot-loader",
@@ -823,7 +829,8 @@
                 "issues": "https://github.com/nette/robot-loader/issues",
                 "source": "https://github.com/nette/robot-loader/tree/master"
             },
-            "time": "2026-11-05T02:17:20+00:00"
+            "time": "2026-11-05T02:17:20+00:00",
+            "published-time": "2026-11-06T01:46:19+00:00"
         },
         {
             "name": "nette/schema",
@@ -885,7 +892,8 @@
                 "issues": "https://github.com/nette/schema/issues",
                 "source": "https://github.com/nette/schema/tree/v1.2"
             },
-            "time": "2023-10-31T11:15:55+00:00"
+            "time": "2023-10-31T11:15:55+00:00",
+            "published-time": "2023-10-31T11:22:58+00:00"
         },
         {
             "name": "nette/utils",
@@ -974,7 +982,8 @@
                 "issues": "https://github.com/nette/utils/issues",
                 "source": "https://github.com/nette/utils/tree/v4.0"
             },
-            "time": "2026-10-21T16:50:30+00:00"
+            "time": "2026-10-21T16:50:30+00:00",
+            "published-time": "2026-10-21T16:51:22+00:00"
         },
         {
             "name": "nikic/php-parser",
@@ -1025,7 +1034,8 @@
                 "issues": "https://github.com/nikic/PHP-Parser/issues",
                 "source": "https://github.com/nikic/PHP-Parser/tree/4.x"
             },
-            "time": "2025-12-06T11:45:25+00:00"
+            "time": "2025-12-06T11:45:25+00:00",
+            "published-time": "2025-12-06T11:45:49+00:00"
         },
         {
             "name": "phpstan/php-8-stubs",
@@ -1057,7 +1067,8 @@
                 "issues": "https://github.com/phpstan/php-8-stubs/issues",
                 "source": "https://github.com/phpstan/php-8-stubs/tree/0.3.111"
             },
-            "time": "2024-09-29T00:21:10+00:00"
+            "time": "2024-09-29T00:21:10+00:00",
+            "published-time": "2024-09-29T00:21:14+00:00"
         },
         {
             "name": "phpstan/phpdoc-parser",
@@ -1104,7 +1115,8 @@
                 "issues": "https://github.com/phpstan/phpdoc-parser/issues",
                 "source": "https://github.com/phpstan/phpdoc-parser/tree/1.33.0"
             },
-            "time": "2024-10-13T11:25:22+00:00"
+            "time": "2024-10-13T11:25:22+00:00",
+            "published-time": "2024-10-13T11:28:15+00:00"
         },
         {
             "name": "psr/container",
@@ -1158,7 +1170,8 @@
                 "issues": "https://github.com/php-fig/container/issues",
                 "source": "https://github.com/php-fig/container"
             },
-            "time": "2023-09-22T11:11:30+00:00"
+            "time": "2023-09-22T11:11:30+00:00",
+            "published-time": "2025-08-22T15:26:08+00:00"
         },
         {
             "name": "psr/event-dispatcher",
@@ -1211,7 +1224,8 @@
             "support": {
                 "source": "https://github.com/php-fig/event-dispatcher"
             },
-            "time": "2024-03-17T21:29:03+00:00"
+            "time": "2024-03-17T21:29:03+00:00",
+            "published-time": "2025-08-17T11:02:35+00:00"
         },
         {
             "name": "symfony/console",
@@ -1309,7 +1323,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-11-06T16:06:30+00:00"
+            "time": "2026-11-06T16:06:30+00:00",
+            "published-time": "2026-11-06T16:08:45+00:00"
         },
         {
             "name": "symfony/deprecation-contracts",
@@ -1317,12 +1332,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/deprecation-contracts.git",
-                "reference": "feb1edf4e546af3b85c5caebe8359a20db230ca3"
+                "reference": "7e56e1ffaf1cf1e989d55abfc47e122b330139f1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/deprecation-contracts/zipball/feb1edf4e546af3b85c5caebe8359a20db230ca3",
-                "reference": "feb1edf4e546af3b85c5caebe8359a20db230ca3",
+                "url": "https://api.github.com/repos/symfony/deprecation-contracts/zipball/7e56e1ffaf1cf1e989d55abfc47e122b330139f1",
+                "reference": "7e56e1ffaf1cf1e989d55abfc47e122b330139f1",
                 "shasum": ""
             },
             "require": {
@@ -1336,7 +1351,7 @@
                     "name": "symfony/contracts"
                 },
                 "branch-alias": {
-                    "dev-main": "3.8-dev"
+                    "dev-main": "3.9-dev"
                 }
             },
             "autoload": {
@@ -1381,7 +1396,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-16T14:15:10+00:00"
+            "time": "2026-11-27T12:42:33+00:00",
+            "published-time": "2026-11-27T12:43:00+00:00"
         },
         {
             "name": "symfony/polyfill-intl-grapheme",
@@ -1389,12 +1405,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/polyfill-intl-grapheme.git",
-                "reference": "5a8f33c87aeecffce24e721b5064fab05f4becf8"
+                "reference": "68f4e4ee12c3f5195dc32ba01e9a2fb56c998ea9"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/polyfill-intl-grapheme/zipball/5a8f33c87aeecffce24e721b5064fab05f4becf8",
-                "reference": "5a8f33c87aeecffce24e721b5064fab05f4becf8",
+                "url": "https://api.github.com/repos/symfony/polyfill-intl-grapheme/zipball/68f4e4ee12c3f5195dc32ba01e9a2fb56c998ea9",
+                "reference": "68f4e4ee12c3f5195dc32ba01e9a2fb56c998ea9",
                 "shasum": ""
             },
             "require": {
@@ -1464,7 +1480,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-15T09:18:53+00:00"
+            "time": "2026-12-05T12:29:26+00:00",
+            "published-time": "2026-12-05T12:29:51+00:00"
         },
         {
             "name": "symfony/polyfill-intl-normalizer",
@@ -1550,7 +1567,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-09-23T22:02:09+00:00"
+            "time": "2026-09-23T22:02:09+00:00",
+            "published-time": "2026-09-24T05:21:05+00:00"
         },
         {
             "name": "symfony/service-contracts",
@@ -1558,12 +1576,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/service-contracts.git",
-                "reference": "052852a96fd5e5ebdb617dba22031e41a3300fb5"
+                "reference": "85109fcb00d30a12551a77cc4a0e04ed3f41bc7c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/service-contracts/zipball/052852a96fd5e5ebdb617dba22031e41a3300fb5",
-                "reference": "052852a96fd5e5ebdb617dba22031e41a3300fb5",
+                "url": "https://api.github.com/repos/symfony/service-contracts/zipball/85109fcb00d30a12551a77cc4a0e04ed3f41bc7c",
+                "reference": "85109fcb00d30a12551a77cc4a0e04ed3f41bc7c",
                 "shasum": ""
             },
             "require": {
@@ -1582,7 +1600,7 @@
                     "name": "symfony/contracts"
                 },
                 "branch-alias": {
-                    "dev-main": "3.8-dev"
+                    "dev-main": "3.9-dev"
                 }
             },
             "autoload": {
@@ -1638,7 +1656,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-20T17:38:25+00:00"
+            "time": "2026-11-27T12:42:33+00:00",
+            "published-time": "2026-11-27T12:43:02+00:00"
         },
         {
             "name": "symfony/string",
@@ -1646,12 +1665,12 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/symfony/string.git",
-                "reference": "6910c3715e0bd5cb2d3416348c0051bf54d43201"
+                "reference": "d3dccd5929d4c7a42710bcaaf071825801920dee"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/symfony/string/zipball/6910c3715e0bd5cb2d3416348c0051bf54d43201",
-                "reference": "6910c3715e0bd5cb2d3416348c0051bf54d43201",
+                "url": "https://api.github.com/repos/symfony/string/zipball/d3dccd5929d4c7a42710bcaaf071825801920dee",
+                "reference": "d3dccd5929d4c7a42710bcaaf071825801920dee",
                 "shasum": ""
             },
             "require": {
@@ -1727,7 +1746,8 @@
                     "type": "tidelift"
                 }
             ],
-            "time": "2026-10-23T15:23:41+00:00"
+            "time": "2026-12-09T10:55:58+00:00",
+            "published-time": "2026-12-09T11:07:46+00:00"
         }
     ],
     "packages-dev": [],
@@ -1741,5 +1761,5 @@
     "platform-overrides": {
         "php": "8.1.0"
     },
-    "plugin-api-version": "2.9.0"
+    "plugin-api-version": "2.11.0"
 }
