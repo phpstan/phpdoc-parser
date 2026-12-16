@@ -180,6 +180,13 @@
 %token T_PHPDOC_EOL                  \r?+\n[\x09\x20]*+(?:\*(?!/)\x20?+)?
 
 /**
+ * A tag written inline in a text, like "{@inheritDoc}" or
+ * "{@link https://example.com Example}", read as a single token so that the
+ * tag inside it never ends the text it is written in.
+ */
+%token T_PHPDOC_INLINE_TAG           \{@[a-z][a-z0-9-\\]*+(?:[\x09\x20]++[^}\r\n]*+)?+\}
+
+/**
  * Whatever is neither whitespace nor the end of a PHPDoc, which is what the
  * free-form text of a PHPDoc is read as.
  */

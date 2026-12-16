@@ -266,6 +266,7 @@ final class TokenStream
             Lexer::TOKEN_OPEN_PHPDOC => $this->id('T_OPEN_PHPDOC'),
             Lexer::TOKEN_CLOSE_PHPDOC => $this->id('T_CLOSE_PHPDOC'),
             Lexer::TOKEN_PHPDOC_EOL => $this->id('T_PHPDOC_EOL'),
+            Lexer::TOKEN_PHPDOC_INLINE_TAG => $this->id('T_PHPDOC_INLINE_TAG'),
             Lexer::TOKEN_OTHER => $this->id('T_OTHER'),
             Lexer::TOKEN_END => EndOfInputToken::TOKEN_ID,
         ];
