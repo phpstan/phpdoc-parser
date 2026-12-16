@@ -156,7 +156,7 @@ class Lexer
 			self::TOKEN_VARIABLE => '\\$[a-zA-Z_\\x80-\\xFF][0-9a-zA-Z_\\x80-\\xFF]*+',
 
 			// '&' followed by TOKEN_VARIADIC, TOKEN_VARIABLE, TOKEN_EQUAL, TOKEN_EQUAL or TOKEN_CLOSE_PARENTHESES
-			self::TOKEN_REFERENCE => '&(?=[\\x09-\\x0D\\x20]*+(?:[,=)]|\\.\\.\\.|(?:\\$(?![tT][hH][iI][sS](?![0-9a-zA-Z_\\x80-\\xFF])))))',
+			self::TOKEN_REFERENCE => '&(?=\\s*+(?:[,=)]|\\.\\.\\.|(?:\\$(?![tT][hH][iI][sS](?![0-9a-zA-Z_\\x80-\\xFF])))))',
 			self::TOKEN_UNION => '\\|',
 			self::TOKEN_INTERSECTION => '&',
 			self::TOKEN_NULLABLE => '\\?',
@@ -180,7 +180,7 @@ class Lexer
 			self::TOKEN_EQUAL => '=',
 			self::TOKEN_COLON => ':',
 
-			self::TOKEN_OPEN_PHPDOC => '/\\*\\*(?=[\\x09-\\x0D\\x20])\\x20?+',
+			self::TOKEN_OPEN_PHPDOC => '/\\*\\*(?=\\s)\\x20?+',
 			self::TOKEN_CLOSE_PHPDOC => '\\*/',
 			self::TOKEN_PHPDOC_TAG => '@(?:[a-zA-Z][a-zA-Z0-9-\\\\]+:)?[a-zA-Z][a-zA-Z0-9_\\\\-]*+',
 			self::TOKEN_DOCTRINE_TAG => '@[a-zA-Z_\\\\][a-zA-Z0-9_\:\\\\]*[a-zA-Z_][a-zA-Z0-9_]*',
@@ -195,7 +195,7 @@ class Lexer
 			self::TOKEN_WILDCARD => '\\*',
 
 			// anything but TOKEN_CLOSE_PHPDOC or TOKEN_HORIZONTAL_WS or TOKEN_EOL
-			self::TOKEN_OTHER => '(?:(?!\\*/)[^\\x09-\\x0D\\x20])++',
+			self::TOKEN_OTHER => '(?:(?!\\*/)[^\\s])++',
 		];
 
 		foreach ($patterns as $type => &$pattern) {
