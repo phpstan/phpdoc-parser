@@ -117,6 +117,20 @@ echo $paramTags[0]->parameterName; // '$a'
 echo $paramTags[0]->type; // IdentifierTypeNode - 'Lorem'
 ```
 
+### Parsing a standalone type
+
+`TypeParser::parse()` reads one type and leaves any following tokens for the caller, such as the variable name in an `@param` tag.
+If the input should contain only a type, check for the end of the input using the setup above:
+
+```php
+$tokens = new TokenIterator($lexer->tokenize('stdClass|(Iterator&Throwable)'));
+$type = $typeParser->parse($tokens);
+$tokens->consumeTokenType(Lexer::TOKEN_END);
+```
+
+Without the parentheses, `stdClass|Iterator&Throwable` parses as `stdClass|Iterator` with `&Throwable` left over.
+The last line throws a `ParserException` at the `&` in that case.
+
 ### Format-preserving printer
 
 This component can be used to modify the AST
