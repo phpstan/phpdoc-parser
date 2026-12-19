@@ -83,7 +83,7 @@
 %token T_INTEGER                     [+\-]?(?:(?:0b[0-1]++(_[0-1]++)*)|(?:0o[0-7]++(_[0-7]++)*)|(?:0x[0-9a-f]++(_[0-9a-f]++)*)|(?:[0-9]++(_[0-9]++)*))
 %token T_SINGLE_QUOTED_STRING        '(?:\\[^\r\n]|[^'\r\n\\])*+'
 %token T_DOUBLE_QUOTED_STRING        "(?:\\[^\r\n]|[^"\r\n\\])*+"
-%token T_DOCTRINE_ANNOTATION_STRING  "(?:""|[^"])*+"
+%token T_DOCTRINE_ANNOTATION_STRING  "(?:""|[^"\n]|\n(?![\x09\x20]*+(?:\*[\x09\x20]*+)?@))*+"
 
 %token T_IDENTIFIER                  (?:[\\]?+[a-z_\x80-\xFF][0-9a-z_\x80-\xFF-]*+)++
 %token T_THIS_VARIABLE               \$this(?![0-9a-z_\x80-\xFF])

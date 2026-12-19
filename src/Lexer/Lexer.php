@@ -190,7 +190,8 @@ class Lexer
 			self::TOKEN_INTEGER => '[+\-]?(?:(?:0[bB][0-1]++(?:_[0-1]++)*)|(?:0[oO][0-7]++(?:_[0-7]++)*)|(?:0[xX][0-9a-fA-F]++(?:_[0-9a-fA-F]++)*)|(?:[0-9]++(?:_[0-9]++)*))',
 			self::TOKEN_SINGLE_QUOTED_STRING => '\'(?:\\\\[^\\r\\n]|[^\'\\r\\n\\\\])*+\'',
 			self::TOKEN_DOUBLE_QUOTED_STRING => '"(?:\\\\[^\\r\\n]|[^"\\r\\n\\\\])*+"',
-			self::TOKEN_DOCTRINE_ANNOTATION_STRING => '"(?:""|[^"])*+"',
+			// can span several lines, but a line that starts with a tag ends an unclosed quote
+			self::TOKEN_DOCTRINE_ANNOTATION_STRING => '"(?:""|[^"\\n]|\\n(?![\\x09\\x20]*+(?:\\*[\\x09\\x20]*+)?@))*+"',
 
 			self::TOKEN_WILDCARD => '\\*',
 

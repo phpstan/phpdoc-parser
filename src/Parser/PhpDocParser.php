@@ -14,7 +14,9 @@ use PHPStan\PhpDocParser\ParserConfig;
 use PHPStan\ShouldNotHappenException;
 use function array_key_exists;
 use function count;
+use function preg_replace;
 use function rtrim;
+use function strpos;
 use function trim;
 
 /**
@@ -206,7 +208,7 @@ class PhpDocParser
 
 		// if the next token is EOL, everything below is skipped and empty string is returned
 		while (true) {
-			$tmpText = $tokens->getSkippedHorizontalWhiteSpaceIfAny() . $tokens->joinUntil(Lexer::TOKEN_PHPDOC_EOL, ...$endTokens);
+			$tmpText = $tokens->getSkippedHorizontalWhiteSpaceIfAny() . $this->removeAsterisks($tokens->joinUntil(Lexer::TOKEN_PHPDOC_EOL, ...$endTokens));
 			$text .= $tmpText;
 
 			// stop if we're not at EOL - meaning it's the end of PHPDoc
@@ -246,6 +248,18 @@ class PhpDocParser
 		return new Ast\PhpDoc\PhpDocTextNode(trim($text, " \t"));
 	}
 
+	/**
+	 * A quoted string that spans several lines is one token and contains the asterisks at the start of the lines.
+	 */
+	private function removeAsterisks(string $text): string
+	{
+		if (strpos($text, "\n") === false) {
+			return $text;
+		}
+
+		return (string) preg_replace('~(\r?+\n)[\x09\x20]*+(?:\*(?!/)\x20?+)?~', '$1', $text);
+	}
+
 	private function parseOptionalDescriptionAfterDoctrineTag(TokenIterator $tokens): string
 	{
 		$text = '';
@@ -256,7 +270,7 @@ class PhpDocParser
 
 		// if the next token is EOL, everything below is skipped and empty string is returned
 		while (true) {
-			$tmpText = $tokens->getSkippedHorizontalWhiteSpaceIfAny() . $tokens->joinUntil(Lexer::TOKEN_PHPDOC_TAG, Lexer::TOKEN_DOCTRINE_TAG, Lexer::TOKEN_PHPDOC_EOL, ...$endTokens);
+			$tmpText = $tokens->getSkippedHorizontalWhiteSpaceIfAny() . $this->removeAsterisks($tokens->joinUntil(Lexer::TOKEN_PHPDOC_TAG, Lexer::TOKEN_DOCTRINE_TAG, Lexer::TOKEN_PHPDOC_EOL, ...$endTokens));
 			$text .= $tmpText;
 
 			// stop if we're not at EOL - meaning it's the end of PHPDoc
