@@ -264,12 +264,10 @@ ExtendsTagValue
  * A type written under a name of its own, like:
  *  - @phpstan-type Foo = int|string
  *  - @phpstan-type Pair<TFirst, TSecond of object> array{TFirst, TSecond}
- *
- *  Nothing may be written after the type but the end of its line, so that a
- *  description is never read as part of the type it follows.
+ *  - @phpstan-type MyNumber array{number: int} some comment here
  */
 TypeAliasTagValue
-  : Identifier() ( TypeAliasTemplates() | !AngleBracketOpen() ) <T_EQUAL>? Type() &EndOfLine()
+  : Identifier() ( TypeAliasTemplates() | !AngleBracketOpen() ) <T_EQUAL>? Type() !<T_OPEN_CURLY_BRACKET> DescriptionAfterType()
   ;
 
 /**

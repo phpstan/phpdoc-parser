@@ -425,7 +425,7 @@ final class Printer
 				? '<' . implode(', ', array_map(fn (TemplateTagValueNode $templateNode): string => $this->print($templateNode), $node->templateTypes)) . '>'
 				: '';
 			$type = $this->printType($node->type);
-			return trim("{$node->alias}{$templateTypes} {$type}");
+			return trim("{$node->alias}{$templateTypes} {$type} {$node->description}");
 		}
 		if ($node instanceof UsesTagValueNode) {
 			$type = $this->printType($node->type);
