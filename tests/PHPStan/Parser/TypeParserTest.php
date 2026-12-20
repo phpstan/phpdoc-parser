@@ -2612,6 +2612,21 @@ class TypeParserTest extends TestCase
 				),
 			],
 			[
+				'Foo<T of callable(): int>',
+				new GenericTypeNode(
+					new IdentifierTypeNode('Foo'),
+					[
+						new TemplateDeclarationTypeNode('T', new CallableTypeNode(
+							new IdentifierTypeNode('callable'),
+							[],
+							new IdentifierTypeNode('int'),
+							[],
+						)),
+					],
+					[GenericTypeNode::VARIANCE_INVARIANT],
+				),
+			],
+			[
 				'class-string-map<T of Foo, T>',
 				new GenericTypeNode(
 					new IdentifierTypeNode('class-string-map'),
