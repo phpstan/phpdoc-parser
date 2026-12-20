@@ -40,11 +40,11 @@ TypeTail
   ;
 
 Union
-  : ( <T_UNION> Atomic() ( Trivia() &<T_UNION> )? )+ !<T_UNION>
+  : ( <T_UNION> Trivia() Atomic() ( Trivia() &<T_UNION> )? )+ !<T_UNION>
   ;
 
 Intersection
-  : ( <T_INTERSECTION> Atomic() ( Trivia() &<T_INTERSECTION> )? )+ !<T_INTERSECTION>
+  : ( <T_INTERSECTION> Trivia() Atomic() ( Trivia() &<T_INTERSECTION> )? )+ !<T_INTERSECTION>
   ;
 
 Nullable
