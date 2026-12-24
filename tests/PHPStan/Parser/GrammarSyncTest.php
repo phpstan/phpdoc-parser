@@ -71,12 +71,16 @@ class GrammarSyncTest extends TestCase
 	 * The inputs the grammars are known to say something else about than the
 	 * parser does, and why.
 	 *
-	 * Every one of them is a place where the parser looks at whether a space is
+	 * The first one is a place where the parser looks at whether a space is
 	 * written between two tokens, which a grammar reading one token at a time
 	 * cannot say. Here the type is the generic type "Foo<strong>", read as one
 	 * because nothing closes the "<strong>" again, and the description that
 	 * follows begins against it rather than after a space, which is what the
 	 * parser turns the tag down for.
+	 *
+	 * The second one is a place where the parser splits an inline tag token,
+	 * because it is an array of a Doctrine annotation. Here the token ends at
+	 * the bracket inside the string, in the middle of the array.
 	 *
 	 * The list is required to be exactly right: an input that starts agreeing
 	 * has to be taken off it, the same way a new disagreement has to be fixed.
@@ -85,6 +89,7 @@ class GrammarSyncTest extends TestCase
 	private const KNOWN_DISAGREEMENTS = [
 		'phpdoc.pp3' => [
 			"/**\n * @return Foo <strong>Important description\n */",
+			'/** @X(a={@Z (code="}"), @Z}) */',
 		],
 	];
 

@@ -34,6 +34,7 @@ use PHPStan\PhpDocParser\Ast\PhpDoc\ParamImmediatelyInvokedCallableTagValueNode;
 use PHPStan\PhpDocParser\Ast\PhpDoc\ParamLaterInvokedCallableTagValueNode;
 use PHPStan\PhpDocParser\Ast\PhpDoc\ParamOutTagValueNode;
 use PHPStan\PhpDocParser\Ast\PhpDoc\ParamTagValueNode;
+use PHPStan\PhpDocParser\Ast\PhpDoc\PhpDocInlineTagNode;
 use PHPStan\PhpDocParser\Ast\PhpDoc\PhpDocNode;
 use PHPStan\PhpDocParser\Ast\PhpDoc\PhpDocTagNode;
 use PHPStan\PhpDocParser\Ast\PhpDoc\PhpDocTextNode;
@@ -6874,6 +6875,73 @@ Finder::findFiles('*.php')
 				new PhpDocTagNode('@\ORM\Entity', new DoctrineTagValueNode(new DoctrineAnnotation('@\ORM\Entity', []), '2024 onwards Catalyst IT EU {@link https://catalyst-eu.net}')),
 			]),
 		];
+
+		yield [
+			'Inline {@inheritDoc} alone',
+			'/** {@inheritDoc} */',
+			new PhpDocNode([
+				new PhpDocTextNode('{@inheritDoc}', [
+					new PhpDocInlineTagNode('@inheritDoc', ''),
+				]),
+			]),
+		];
+
+		yield [
+			'Inline {@inheritdoc} lowercase',
+			'/** {@inheritdoc} */',
+			new PhpDocNode([
+				new PhpDocTextNode('{@inheritdoc}', [
+					new PhpDocInlineTagNode('@inheritdoc', ''),
+				]),
+			]),
+		];
+
+		yield [
+			'Inline {@link} with description',
+			'/** see {@link https://example.com Example} for details */',
+			new PhpDocNode([
+				new PhpDocTextNode('see {@link https://example.com Example} for details', [
+					new PhpDocInlineTagNode('@link', 'https://example.com Example'),
+				]),
+			]),
+		];
+
+		yield [
+			'Multiple inline tags in text',
+			'/** see {@see Foo} or {@link https://example.com} */',
+			new PhpDocNode([
+				new PhpDocTextNode('see {@see Foo} or {@link https://example.com}', [
+					new PhpDocInlineTagNode('@see', 'Foo'),
+					new PhpDocInlineTagNode('@link', 'https://example.com'),
+				]),
+			]),
+		];
+
+		yield [
+			'Inline tag mixed with prose',
+			'/** Please do not add {@inheritDoc} to this method */',
+			new PhpDocNode([
+				new PhpDocTextNode('Please do not add {@inheritDoc} to this method', [
+					new PhpDocInlineTagNode('@inheritDoc', ''),
+				]),
+			]),
+		];
+
+		yield [
+			'Unclosed brace is not an inline tag',
+			'/** {@inheritDoc no closing brace */',
+			new PhpDocNode([
+				new PhpDocTextNode('{@inheritDoc no closing brace'),
+			]),
+		];
+
+		yield [
+			'Curly braces without @ are not inline tags',
+			'/** {key: value} */',
+			new PhpDocNode([
+				new PhpDocTextNode('{key: value}'),
+			]),
+		];
 	}
 
 	public function provideParamOutTagsData(): Iterator
@@ -7462,6 +7530,47 @@ Finder::findFiles('*.php')
 			]),
 			[$xWithString4],
 		];
+
+		$xWithArrayOfZ = new Doctrine\X();
+		$xWithArrayOfZ->a = [new Doctrine\Z()];
+		yield [
+			'Array with annotation without parentheses',
+			'/** @X({@Z}) */',
+			new PhpDocNode([
+				new PhpDocTagNode('@X', new DoctrineTagValueNode(
+					new DoctrineAnnotation('@X', [
+						new DoctrineArgument(null, new DoctrineArray([
+							new DoctrineArrayItem(null, new DoctrineAnnotation('@Z', [])),
+						])),
+					]),
+					'',
+				)),
+			]),
+			[$xWithArrayOfZ],
+		];
+
+		$zWithBracket = new Doctrine\Z();
+		$zWithBracket->code = '}';
+		$xWithArrayOfZWithBracket = new Doctrine\X();
+		$xWithArrayOfZWithBracket->a = [$zWithBracket, new Doctrine\Z()];
+		yield [
+			'Array with annotation with closing curly bracket in string',
+			'/** @X(a={@Z (code="}"), @Z}) */',
+			new PhpDocNode([
+				new PhpDocTagNode('@X', new DoctrineTagValueNode(
+					new DoctrineAnnotation('@X', [
+						new DoctrineArgument(new IdentifierTypeNode('a'), new DoctrineArray([
+							new DoctrineArrayItem(null, new DoctrineAnnotation('@Z', [
+								new DoctrineArgument(new IdentifierTypeNode('code'), new DoctrineConstExprStringNode('}')),
+							])),
+							new DoctrineArrayItem(null, new DoctrineAnnotation('@Z', [])),
+						])),
+					]),
+					'',
+				)),
+			]),
+			[$xWithArrayOfZWithBracket],
+		];
 	}
 
 	public function provideDoctrineWithoutDoctrineCheckData(): Iterator
@@ -7518,6 +7627,36 @@ Finder::findFiles('*.php')
 						new DoctrineArgument(null, new DoctrineAnnotation('@AnnotationTargetAnnotation', [])),
 					]),
 					'',
+				)),
+			]),
+		];
+
+		yield [
+			'Array with namespaced annotation without parentheses',
+			'/** @Assert\All({@Assert\NotBlank}) */',
+			new PhpDocNode([
+				new PhpDocTagNode('@Assert\All', new DoctrineTagValueNode(
+					new DoctrineAnnotation('@Assert\All', [
+						new DoctrineArgument(null, new DoctrineArray([
+							new DoctrineArrayItem(null, new DoctrineAnnotation('@Assert\NotBlank', [])),
+						])),
+					]),
+					'',
+				)),
+			]),
+		];
+
+		yield [
+			'Named array with namespaced annotation without parentheses, and inline tag in description',
+			'/** @ORM\Table(indexes={@ORM\Index}) see {@link Foo} */',
+			new PhpDocNode([
+				new PhpDocTagNode('@ORM\Table', new DoctrineTagValueNode(
+					new DoctrineAnnotation('@ORM\Table', [
+						new DoctrineArgument(new IdentifierTypeNode('indexes'), new DoctrineArray([
+							new DoctrineArrayItem(null, new DoctrineAnnotation('@ORM\Index', [])),
+						])),
+					]),
+					'see {@link Foo}',
 				)),
 			]),
 		];

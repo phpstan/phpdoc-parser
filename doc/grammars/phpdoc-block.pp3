@@ -568,6 +568,7 @@ NonTagTextToken
   | <T_WILDCARD>
   | <T_WILDCARD_WS>
   | <T_OPEN_PHPDOC>
+  | <T_PHPDOC_INLINE_TAG>
   | <T_OTHER>
   ;
 
@@ -639,8 +640,20 @@ DoctrineNestedAnnotation
   : TagToken() DoctrineArguments()?
   ;
 
+/**
+ * An array of a Doctrine annotation, like:
+ *  - {1, 2}
+ *  - {@Foo}
+ *
+ *  The second one is a single token, the same as an inline tag written in a
+ *  text. The parser splits it and reads what is inside, which a grammar cannot
+ *  say, so here the token stands for the whole array. This makes the grammar
+ *  accept more than the parser does: "@X({@see Foo})" is read here, but the
+ *  parser turns it down, because "@see Foo" is not an item of an array.
+ */
 DoctrineArray
   : CurlyBracketOpen() Eols() DoctrineArrayItemList()? <T_CLOSE_CURLY_BRACKET>
+  | <T_PHPDOC_INLINE_TAG>
   ;
 
 DoctrineArrayItemList
