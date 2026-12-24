@@ -37,6 +37,8 @@ class PhpDocParser
 
 	private ConstExprParser $doctrineConstantExprParser;
 
+	private Lexer $lexer;
+
 	public function __construct(
 		ParserConfig $config,
 		TypeParser $typeParser,
@@ -47,6 +49,7 @@ class PhpDocParser
 		$this->typeParser = $typeParser;
 		$this->constantExprParser = $constantExprParser;
 		$this->doctrineConstantExprParser = $constantExprParser->toDoctrine();
+		$this->lexer = new Lexer($config);
 	}
 
 	public function parse(TokenIterator $tokens): Ast\PhpDoc\PhpDocNode
@@ -692,6 +695,11 @@ class PhpDocParser
 				$startLine,
 				$startIndex,
 			);
+		}
+
+		// an array beginning with an annotation, e.g. {@Foo}, looks like an inline tag to the lexer
+		if ($tokens->isCurrentTokenType(Lexer::TOKEN_PHPDOC_INLINE_TAG)) {
+			$tokens->splitInlineTag($this->lexer);
 		}
 
 		if ($tokens->tryConsumeTokenType(Lexer::TOKEN_OPEN_CURLY_BRACKET)) {

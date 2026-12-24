@@ -7530,6 +7530,47 @@ Finder::findFiles('*.php')
 			]),
 			[$xWithString4],
 		];
+
+		$xWithArrayOfZ = new Doctrine\X();
+		$xWithArrayOfZ->a = [new Doctrine\Z()];
+		yield [
+			'Array with annotation without parentheses',
+			'/** @X({@Z}) */',
+			new PhpDocNode([
+				new PhpDocTagNode('@X', new DoctrineTagValueNode(
+					new DoctrineAnnotation('@X', [
+						new DoctrineArgument(null, new DoctrineArray([
+							new DoctrineArrayItem(null, new DoctrineAnnotation('@Z', [])),
+						])),
+					]),
+					'',
+				)),
+			]),
+			[$xWithArrayOfZ],
+		];
+
+		$zWithBracket = new Doctrine\Z();
+		$zWithBracket->code = '}';
+		$xWithArrayOfZWithBracket = new Doctrine\X();
+		$xWithArrayOfZWithBracket->a = [$zWithBracket, new Doctrine\Z()];
+		yield [
+			'Array with annotation with closing curly bracket in string',
+			'/** @X(a={@Z (code="}"), @Z}) */',
+			new PhpDocNode([
+				new PhpDocTagNode('@X', new DoctrineTagValueNode(
+					new DoctrineAnnotation('@X', [
+						new DoctrineArgument(new IdentifierTypeNode('a'), new DoctrineArray([
+							new DoctrineArrayItem(null, new DoctrineAnnotation('@Z', [
+								new DoctrineArgument(new IdentifierTypeNode('code'), new DoctrineConstExprStringNode('}')),
+							])),
+							new DoctrineArrayItem(null, new DoctrineAnnotation('@Z', [])),
+						])),
+					]),
+					'',
+				)),
+			]),
+			[$xWithArrayOfZWithBracket],
+		];
 	}
 
 	public function provideDoctrineWithoutDoctrineCheckData(): Iterator
@@ -7586,6 +7627,36 @@ Finder::findFiles('*.php')
 						new DoctrineArgument(null, new DoctrineAnnotation('@AnnotationTargetAnnotation', [])),
 					]),
 					'',
+				)),
+			]),
+		];
+
+		yield [
+			'Array with namespaced annotation without parentheses',
+			'/** @Assert\All({@Assert\NotBlank}) */',
+			new PhpDocNode([
+				new PhpDocTagNode('@Assert\All', new DoctrineTagValueNode(
+					new DoctrineAnnotation('@Assert\All', [
+						new DoctrineArgument(null, new DoctrineArray([
+							new DoctrineArrayItem(null, new DoctrineAnnotation('@Assert\NotBlank', [])),
+						])),
+					]),
+					'',
+				)),
+			]),
+		];
+
+		yield [
+			'Named array with namespaced annotation without parentheses, and inline tag in description',
+			'/** @ORM\Table(indexes={@ORM\Index}) see {@link Foo} */',
+			new PhpDocNode([
+				new PhpDocTagNode('@ORM\Table', new DoctrineTagValueNode(
+					new DoctrineAnnotation('@ORM\Table', [
+						new DoctrineArgument(new IdentifierTypeNode('indexes'), new DoctrineArray([
+							new DoctrineArrayItem(null, new DoctrineAnnotation('@ORM\Index', [])),
+						])),
+					]),
+					'see {@link Foo}',
 				)),
 			]),
 		];

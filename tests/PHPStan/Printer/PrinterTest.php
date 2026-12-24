@@ -2377,6 +2377,32 @@ class PrinterTest extends TestCase
 		];
 
 		yield [
+			'/**' . PHP_EOL .
+			' * @Foo({@Bar},  {@Baz})  see {@link Foo}' . PHP_EOL .
+			' * @param  int $a' . PHP_EOL .
+			' */',
+			'/**' . PHP_EOL .
+			' * @Foo({@Bar},  {@Qux()})  see {@link Foo}' . PHP_EOL .
+			' * @param  int $b' . PHP_EOL .
+			' */',
+			new class extends AbstractNodeVisitor {
+
+				public function enterNode(Node $node)
+				{
+					if ($node instanceof DoctrineAnnotation && $node->name === '@Baz') {
+						$node->name = '@Qux';
+					}
+					if ($node instanceof ParamTagValueNode) {
+						$node->parameterName = '$b';
+					}
+
+					return $node;
+				}
+
+			},
+		];
+
+		yield [
 			'/** @Foo("indexBy" = "id", "name"="foo") */',
 			'/** @Foo("indexBy" = "id", "name"="bar") */',
 			new class extends AbstractNodeVisitor {

@@ -6,6 +6,7 @@ use LogicException;
 use PHPStan\PhpDocParser\Ast\Comment;
 use PHPStan\PhpDocParser\Lexer\Lexer;
 use function array_pop;
+use function array_slice;
 use function assert;
 use function count;
 use function in_array;
@@ -393,6 +394,31 @@ class TokenIterator
 		}
 
 		return false;
+	}
+
+	/**
+	 * Splits the current TOKEN_PHPDOC_INLINE_TAG so that TOKEN_OPEN_CURLY_BRACKET becomes the current token.
+	 *
+	 * Everything after the bracket is tokenized again, because a token beginning
+	 * inside the inline tag can end after it, e.g. the string in {@Foo ("}")}.
+	 *
+	 * @internal
+	 */
+	public function splitInlineTag(Lexer $lexer): void
+	{
+		$line = $this->currentTokenLine();
+		$rest = substr($this->getContentBetween($this->index, count($this->tokens)), 1);
+
+		$tokens = array_slice($this->tokens, 0, $this->index);
+		$tokens[] = ['{', Lexer::TOKEN_OPEN_CURLY_BRACKET, $line];
+		foreach ($lexer->tokenize($rest) as $token) {
+			$token[Lexer::LINE_OFFSET] += $line - 1;
+			$tokens[] = $token;
+		}
+
+		$this->tokens = $tokens;
+		$this->offsets = null;
+		$this->endTagIndexes = null;
 	}
 
 	/**
