@@ -170,7 +170,7 @@ class Lexer
 			self::TOKEN_CLOSE_ANGLE_BRACKET => '>',
 			self::TOKEN_OPEN_SQUARE_BRACKET => '\\[',
 			self::TOKEN_CLOSE_SQUARE_BRACKET => '\\]',
-			self::TOKEN_PHPDOC_INLINE_TAG => '\\{@[a-z][a-z0-9-\\\\]*+(?:[\\x09\\x20]++[^}\\r\\n]*+)?+\\}',
+			self::TOKEN_PHPDOC_INLINE_TAG => '\\{@[a-zA-Z][a-zA-Z0-9-\\\\]*+(?:[\\x09\\x20]++[^}\\r\\n]*+)?+\\}',
 			self::TOKEN_OPEN_CURLY_BRACKET => '\\{',
 			self::TOKEN_CLOSE_CURLY_BRACKET => '\\}',
 
