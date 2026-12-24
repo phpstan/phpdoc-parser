@@ -3763,6 +3763,51 @@ PHPDOC;
 	}
 
 	/**
+	 * @return iterable<array{string, string}>
+	 */
+	public function dataPrintFormatPreservingOnlyInlineTagChanged(): iterable
+	{
+		yield [
+			'/** before  {@link Foo} after */',
+			'/** before  {@link Bar} after */',
+		];
+
+		yield [
+			"/** see {@link\tBaz} or {@link Foo} for details */",
+			"/** see {@link\tBaz} or {@link Bar} for details */",
+		];
+	}
+
+	/**
+	 * @dataProvider dataPrintFormatPreservingOnlyInlineTagChanged
+	 */
+	public function testPrintFormatPreservingOnlyInlineTagChanged(string $phpDoc, string $expected): void
+	{
+		$visitor = new class extends AbstractNodeVisitor {
+
+			public function enterNode(Node $node)
+			{
+				if ($node instanceof PhpDocInlineTagNode && $node->value === 'Foo') {
+					$node->value = 'Bar';
+				}
+
+				return null;
+			}
+
+		};
+
+		$config = new ParserConfig(['lines' => true, 'indexes' => true, 'comments' => true]);
+		$tokens = new TokenIterator((new Lexer($config))->tokenize($phpDoc));
+		$phpDocNode = $this->phpDocParser->parse($tokens);
+		$newNodes = (new NodeTraverser([new NodeVisitor\CloningVisitor()]))->traverse([$phpDocNode]);
+
+		/** @var PhpDocNode $newNode */
+		[$newNode] = (new NodeTraverser([$visitor]))->traverse($newNodes);
+
+		$this->assertSame($expected, (new Printer())->printFormatPreserving($newNode, $phpDocNode, $tokens));
+	}
+
+	/**
 	 * @return iterable<array{PhpDocNode, string}>
 	 */
 	public function dataPrintPhpDocNode(): iterable
