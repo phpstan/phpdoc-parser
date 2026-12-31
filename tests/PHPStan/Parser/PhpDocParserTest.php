@@ -7942,6 +7942,33 @@ Finder::findFiles('*.php')
 				[1, 1, 1, 1],
 			],
 		];
+
+		yield [
+			'/**' . "\n" .
+			' * Returns "the' . "\n" .
+			' * full" name.' . "\n" .
+			' *' . "\n" .
+			' * @param int $a' . "\n" .
+			' */',
+			[
+				[2, 3, 2, 7],
+				[4, 4, 9, 8],
+				[5, 5, 10, 14],
+			],
+		];
+
+		yield [
+			'/**' . "\r\n" .
+			' * @param int $a one "two' . "\r\n" .
+			' * three' . "\r\n" .
+			' * four" five' . "\r\n" .
+			' * @param int $b' . "\r\n" .
+			' */',
+			[
+				[2, 4, 2, 12],
+				[5, 5, 14, 18],
+			],
+		];
 	}
 
 	/**
@@ -8047,6 +8074,25 @@ Finder::findFiles('*.php')
 				[4, 4, 12, 16], // TemplateTagValueNode TSecond
 				[4, 4, 16, 16], // IdentifierTypeNode object
 				[5, 5, 20, 20], // IdentifierTypeNode TFirst
+			],
+		];
+
+		yield [
+			'/**' . PHP_EOL .
+			' * @X("a' . PHP_EOL .
+			' * b",' . PHP_EOL .
+			' *     1' . PHP_EOL .
+			' * )' . PHP_EOL .
+			' */',
+			[
+				[1, 6, 0, 12], // PhpDocNode
+				[2, 5, 2, 10], // PhpDocTagNode
+				[2, 5, 3, 10], // DoctrineTagValueNode
+				[2, 5, 3, 10], // DoctrineAnnotation
+				[2, 3, 4, 4], // DoctrineArgument
+				[2, 3, 4, 4], // DoctrineConstExprStringNode
+				[4, 5, 8, 8], // DoctrineArgument
+				[4, 5, 8, 8], // ConstExprIntegerNode
 			],
 		];
 	}

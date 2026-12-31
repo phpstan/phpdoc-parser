@@ -5,6 +5,7 @@ namespace PHPStan\PhpDocParser\Lexer;
 use PHPStan\PhpDocParser\ParserConfig;
 use function implode;
 use function preg_match_all;
+use function substr_count;
 
 /**
  * Implementation based on Nette Tokenizer (New BSD License; https://github.com/nette/tokenizer)
@@ -141,6 +142,21 @@ class Lexer
 		}
 
 		$tokens[] = ['', self::TOKEN_END, $line];
+
+		// A quote is the only other token that can contain line breaks, but it
+		// hardly ever does. Looking for it in the loop above costs a comparison
+		// for every token of every PHPDoc, so the lines are corrected afterwards.
+		if (substr_count($s, "\n") >= $line) {
+			$linesInQuotes = 0;
+			foreach ($tokens as $i => [$value, $type]) {
+				$tokens[$i][self::LINE_OFFSET] += $linesInQuotes;
+				if ($type !== self::TOKEN_DOCTRINE_ANNOTATION_STRING) {
+					continue;
+				}
+
+				$linesInQuotes += substr_count($value, "\n");
+			}
+		}
 
 		return $tokens;
 	}
